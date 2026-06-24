@@ -1,0 +1,51 @@
+# Example ginratelimit configuration, loadable via WithConfigFile("config.yaml").
+
+# "ip" (per client IP) or "client" (per client-id header).
+strategy: ip
+
+# Header carrying the client identifier when strategy is "client".
+client_id_header: X-ClientId
+
+# Trust X-Forwarded-For, but only from these proxies.
+real_ip_header: X-Forwarded-For
+trusted_proxies:
+  - 10.0.0.0/8
+  - 172.16.0.0/12
+
+# Response when a quota is exceeded.
+status_code: 429
+quota_exceeded_message: "API calls quota exceeded. Please try again later."
+
+# Rules applied to every endpoint. Multiple periods are enforced simultaneously.
+general_rules:
+  - endpoint: "*"
+    period: "1s"
+    limit: 10
+  - endpoint: "*"
+    period: "15m"
+    limit: 1000
+  - endpoint: "*"
+    period: "1d"
+    limit: 20000
+
+# Endpoint-specific rules. A specific rule sharing a period with a general rule
+# overrides it; otherwise it is added on top.
+specific_rules:
+  - endpoint: "get:/api/orders/*"
+    period: "1s"
+    limit: 2
+  - endpoint: "post:/api/login"
+    period: "15m"
+    limit: 5
+
+# Requests matching any whitelist skip limiting entirely.
+ip_whitelist:
+  - 127.0.0.1
+  - ::1
+  - 192.168.0.0/16
+client_whitelist:
+  - internal-service
+  - health-checker
+endpoint_whitelist:
+  - "get:/health"
+  - "get:/metrics"
