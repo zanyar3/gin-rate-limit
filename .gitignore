@@ -109,3 +109,9 @@ go.work.sum
 .rtk/
 CLAUDE.md
 
+# macOS
+.DS_Store
+
+# JetBrains IDE
+.idea/
+
