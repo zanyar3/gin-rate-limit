@@ -11,6 +11,26 @@ Configurable request rate-limiting middleware for the [Gin](https://github.com/g
 - **Configurable responses** — custom status code, JSON body, or a fully custom writer.
 - **Code or file config** — functional options *or* a YAML/JSON file.
 
+## Table of contents
+
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [Usage examples](#usage-examples)
+  - [1. IP rate limiting](#1-ip-rate-limiting)
+  - [2. Client-ID rate limiting](#2-client-id-rate-limiting)
+  - [3. Per-endpoint rules on a route group](#3-per-endpoint-rules-on-a-route-group)
+  - [4. OTP / email verification throttling (per recipient)](#4-otp--email-verification-throttling-per-recipient)
+  - [5. Login brute-force protection](#5-login-brute-force-protection)
+  - [6. Tiered limits for a public API](#6-tiered-limits-for-a-public-api)
+- [Configuration from a file](#configuration-from-a-file)
+- [Redis store](#redis-store)
+  - [Custom stores](#custom-stores)
+- [Rule patterns](#rule-patterns)
+- [Response headers](#response-headers)
+- [Custom 429 responses](#custom-429-responses)
+- [Concurrency & behaviour notes](#concurrency--behaviour-notes)
+- [License](#license)
+
 ## Installation
 
 ```bash
