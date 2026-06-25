@@ -28,7 +28,7 @@ Configurable request rate-limiting middleware for the [Gin](https://github.com/g
 - [Rule patterns](#rule-patterns)
 - [Response headers](#response-headers)
 - [Custom 429 responses](#custom-429-responses)
-- [Concurrency & behaviour notes](#concurrency--behaviour-notes)
+- [Concurrency & behavior notes](#concurrency--behaviour-notes)
 - [License](#license)
 
 ## Installation
@@ -281,14 +281,14 @@ type CounterStore interface {
 
 `Endpoint` is a `verb:path` pattern:
 
-| Pattern                | Matches                                          |
-|------------------------|--------------------------------------------------|
-| `*`                    | every request                                    |
-| `/health`              | `/health` for any verb (no verb = any)           |
-| `get:/api/values`      | exactly `GET /api/values`                        |
-| `*:/api/values`        | `/api/values` for any verb                       |
-| `get:/api/orders/*`    | `GET /api/orders/123`, `GET /api/orders/123/items` |
-| `get:/files/*.json`    | `GET /files/data.json`                           |
+| Pattern             | Matches                                            |
+|---------------------|----------------------------------------------------|
+| `*`                 | every request                                      |
+| `/health`           | `/health` for any verb (no verb = any)             |
+| `get:/api/values`   | exactly `GET /api/values`                          |
+| `*:/api/values`     | `/api/values` for any verb                         |
+| `get:/api/orders/*` | `GET /api/orders/123`, `GET /api/orders/123/items` |
+| `get:/files/*.json` | `GET /files/data.json`                             |
 
 `Period` accepts `s`, `m`, `h` plus `d` (days) and `w` (weeks): `"500ms"`, `"1s"`, `"15m"`, `"12h"`, `"1d"`, `"1w"`.
 
@@ -357,7 +357,7 @@ When a `ResponseWriterFunc` is set it fully replaces the default JSON body and
 `WithStatusCode`/`WithQuotaExceededMessage`; the `X-RateLimit-*` and `Retry-After`
 headers are still written (unless disabled with `WithDisabledHeaders()`).
 
-## Concurrency & behaviour notes
+## Concurrency & behavior notes
 
 - All counters are concurrency-safe (mutex-guarded map in memory; atomic Lua script in Redis).
 - Counting uses a **fixed window** per period.
