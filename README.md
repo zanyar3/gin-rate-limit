@@ -1,5 +1,7 @@
 # ginratelimit
 
+[![Go Reference](https://pkg.go.dev/badge/github.com/zanyar3/gin-rate-limit.svg)](https://pkg.go.dev/github.com/zanyar3/gin-rate-limit)
+
 Configurable request rate-limiting middleware for the [Gin](https://github.com/gin-gonic/gin) web framework.
 
 - **IP and Client-ID limiting** — count requests per client IP (with trusted-proxy / `X-Forwarded-For` support) or per API-key/header.
