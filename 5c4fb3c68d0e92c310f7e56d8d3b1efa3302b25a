@@ -1,0 +1,1 @@
+{"schema":2,"commit":"5c4fb3c68d0e92c310f7e56d8d3b1efa3302b25a","base_sha":"d4f0407d697421be3bd8138fafc16adf3dc43b2a","message":"chore: remove .DS_Store from tracking","totals":{"ai_lines":0,"human_lines":0,"deleted_lines":0,"files":0},"by_tool":{},"by_gen_type":{"chat":0,"cli":0,"completion":0,"human":0},"files":null,"generated_by":"blamely 0.1.0"}
